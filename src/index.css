@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-night: #0B0F19;
+  --color-accent: #2563EB;
+  --color-light: #FFFFFF;
+  --radius-xl2: 1.25rem;
+}
+
+body {
+  background-color: #0B0F19;
+  color: white
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+}
