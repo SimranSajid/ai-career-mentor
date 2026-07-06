@@ -1,16 +1,63 @@
-# React + Vite
+# AI Career Mentor — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An AI-powered career mentor that remembers your resume, certificates, GitHub, and LinkedIn profile — then gives personalized career guidance through natural conversation.
 
-Currently, two official plugins are available:
+Built for a hackathon. This repo contains the **frontend only**. The backend (Django + Cognee) lives in a separate repo.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Status](https://img.shields.io/badge/status-active-brightgreen)
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## What It Does
 
-## Expanding the ESLint configuration
+Upload your resume, certificates, and professional profiles once — the AI remembers everything and answers career questions grounded in your actual background, not generic advice.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Dashboard** — upload resume, certificates, LinkedIn & GitHub details
+- **Processing** — animated pipeline showing your career memory being built
+- **Chat** — ask questions, get personalized answers with markdown formatting, suggested prompts, and a live "Career Memory" panel
+- **Profile Summary** — auto-extracted skills and a completeness score
+
+## Tech Stack
+
+- **React + Vite** — UI framework and build tool
+- **Tailwind CSS v4** — styling
+- **React Router** — page navigation
+- **Framer Motion** — animations
+- **Lucide React** — icons
+- **React Markdown** — formatted AI responses
+
+## Getting Started
+
+```bash
+git clone https://github.com/SimranSajid/ai-career-mentor.git
+cd ai-career-mentor
+npm install
+npm run dev
+```
+
+Open the printed `http://localhost:5173` link in your browser.
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── common/      → Shared UI: buttons, inputs, sidebar, etc.
+│   ├── dashboard/   → Upload cards, LinkedIn/GitHub forms
+│   └── chat/        → Chat bubbles, memory panel, profile card
+├── pages/           → Landing, Dashboard, Processing, Chat
+├── mock/
+│   └── mockApi.js   → API layer — connects to the backend
+```
+
+## Backend
+
+The backend (Django REST Framework + Cognee for AI memory) lives at:
+`https://github.com/SimranSajid/ai-career-mentor-backend` *(update this link once pushed)*
+
+All API calls are centralized in `src/mock/mockApi.js` — this is the single file that connects to the live backend.
+
+## Notes
+
+- Theme colors are defined in `src/index.css` under the `@theme` block.
+- Icons come from `lucide-react` — brand/logo icons (e.g. GitHub, LinkedIn logos) aren't available in this version; generic icons are used instead.
