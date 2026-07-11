@@ -79,16 +79,20 @@ npm run build
 ## Screenshots
 
 ### Landing Page
-![Landing Page](./screenshots/ai-career-mentor.png)
+
+![Landing Page](frontend/screenshots/ai-career-mentor.png)
 
 ### Dashboard
-![Dashboard](./screenshots/Dashboard.png)
+
+![Dashboard](frontend/screenshots/Dashboard.png)
 
 ### Chat Interface
-![Chat](./screenshots/ChatBox.png)
+
+![Chat](frontend/screenshots/ChatBox.png)
 
 ### Processing Page
-![Processing](./screenshots/processing-page.png)
+
+![Processing](frontend/screenshots/processing-page.png)
 
 ## 📌 Future Improvements
 
