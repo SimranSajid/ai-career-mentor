@@ -90,9 +90,6 @@ npm run build
 
 ![Chat](frontend/screenshots/ChatBox.png)
 
-### Processing Page
-
-![Processing](frontend/screenshots/processingpg.png)
 
 ## 📌 Future Improvements
 
