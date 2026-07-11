@@ -88,7 +88,9 @@ npm run build
 ![Chat](./screenshots/ChatBox.png)
 
 ### Processing Page
-![Processing](./screenshots/processing%20pg.png)## 📌 Future Improvements
+![Processing](./screenshots/processing%20pg.png)
+
+## 📌 Future Improvements
 
 - Authentication
 - Dark/Light Theme
