@@ -1,21 +1,21 @@
 import { useState } from "react"
 import { Check, X, UploadCloud } from "lucide-react"
 
-function UploadCard({ title, acceptedFormats, multiple = false }) {
+function UploadCard({ title, acceptedFormats, multiple = false, onFilesChange }) {
   const [files, setFiles] = useState([])
 
   const handleFileChange = (e) => {
     const selectedFiles = Array.from(e.target.files)
+    const updatedFiles = multiple ? [...files, ...selectedFiles] : selectedFiles
 
-    if (multiple) {
-      setFiles((prev) => [...prev, ...selectedFiles])
-    } else {
-      setFiles(selectedFiles)
-    }
+    setFiles(updatedFiles)
+    onFilesChange && onFilesChange(updatedFiles)
   }
 
   const removeFile = (indexToRemove) => {
-    setFiles((prev) => prev.filter((_, index) => index !== indexToRemove))
+    const updatedFiles = files.filter((_, index) => index !== indexToRemove)
+    setFiles(updatedFiles)
+    onFilesChange && onFilesChange(updatedFiles)
   }
 
   return (

@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react"
-import { useNavigate } from "react-router-dom"
+import { useNavigate, useLocation } from "react-router-dom"
 import { Check, Loader2 } from "lucide-react"
-import { submitCareerData } from "../mock/mockApi"
 
 const steps = [
   "Uploading Resume",
@@ -15,10 +14,8 @@ const steps = [
 function Processing() {
   const [completedSteps, setCompletedSteps] = useState(0)
   const navigate = useNavigate()
-
-  useEffect(() => {
-    submitCareerData({})
-  }, [])
+  const location = useLocation()
+  const profileId = location.state?.profileId
 
   useEffect(() => {
     if (completedSteps < steps.length) {
@@ -29,17 +26,17 @@ function Processing() {
       return () => clearTimeout(timer)
     } else {
       const redirectTimer = setTimeout(() => {
-        navigate("/chat")
+        navigate("/chat", { state: { profileId } })
       }, 600)
 
       return () => clearTimeout(redirectTimer)
     }
-  }, [completedSteps, navigate])
+  }, [completedSteps, navigate, profileId])
 
   const progressPercent = Math.round((completedSteps / steps.length) * 100)
 
   return (
-    <div className="min-h-screen bg-night text-light flex flex-col items-center justify-center gap-8 px-4">
+    <div className="min-h-screen bg-base text-light flex flex-col items-center justify-center gap-8 px-4">
       <h1 className="text-2xl md:text-3xl font-bold text-center">
         Building Your Career Memory
       </h1>

@@ -1,12 +1,24 @@
 import { useState } from "react"
 import InputField from "../common/InputField"
 
-function GitHubCard() {
+function GitHubCard({ onDataChange }) {
   const [username, setUsername] = useState("")
   const [url, setUrl] = useState("")
 
   const isValid = url.startsWith("https://github.com/")
   const status = url === "" ? "neutral" : isValid ? "valid" : "invalid"
+
+  const handleUsernameChange = (e) => {
+    const newUsername = e.target.value
+    setUsername(newUsername)
+    onDataChange && onDataChange({ username: newUsername, url })
+  }
+
+  const handleUrlChange = (e) => {
+    const newUrl = e.target.value
+    setUrl(newUrl)
+    onDataChange && onDataChange({ username, url: newUrl })
+  }
 
   return (
     <div className="bg-white/5 border border-white/10 rounded-xl2 p-6 w-full max-w-sm
@@ -18,14 +30,14 @@ function GitHubCard() {
         label="Username"
         placeholder="simransajid"
         value={username}
-        onChange={(e) => setUsername(e.target.value)}
+        onChange={handleUsernameChange}
       />
 
       <InputField
         label="Profile URL"
         placeholder="https://github.com/simransajid"
         value={url}
-        onChange={(e) => setUrl(e.target.value)}
+        onChange={handleUrlChange}
         status={status}
       />
     </div>

@@ -2,12 +2,24 @@ import { useState } from "react"
 import InputField from "../common/InputField"
 import TextArea from "../common/TextArea"
 
-function LinkedInCard() {
+function LinkedInCard({ onDataChange }) {
   const [url, setUrl] = useState("")
   const [about, setAbout] = useState("")
 
   const isValid = url.startsWith("https://linkedin.com/in/")
   const status = url === "" ? "neutral" : isValid ? "valid" : "invalid"
+
+  const handleUrlChange = (e) => {
+    const newUrl = e.target.value
+    setUrl(newUrl)
+    onDataChange && onDataChange({ url: newUrl, about })
+  }
+
+  const handleAboutChange = (e) => {
+    const newAbout = e.target.value
+    setAbout(newAbout)
+    onDataChange && onDataChange({ url, about: newAbout })
+  }
 
   return (
     <div className="bg-white/5 border border-white/10 rounded-xl2 p-6 w-full max-w-sm
@@ -19,7 +31,7 @@ function LinkedInCard() {
         label="Profile URL"
         placeholder="https://linkedin.com/in/username"
         value={url}
-        onChange={(e) => setUrl(e.target.value)}
+        onChange={handleUrlChange}
         status={status}
       />
 
@@ -27,7 +39,7 @@ function LinkedInCard() {
         label="About Section"
         placeholder="Paste your LinkedIn About section here..."
         value={about}
-        onChange={(e) => setAbout(e.target.value)}
+        onChange={handleAboutChange}
       />
     </div>
   )
