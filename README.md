@@ -76,33 +76,19 @@ npm run build
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
-### Home Page
-
-![Home](screenshots/ai-career-mentor.png)
-
----
-
-### Chat Interface
-
-![Chat](screenshots/ChatBox.png)
-
----
+### Landing Page
+![Landing Page](./screenshots/ai-career-mentor.png)
 
 ### Dashboard
+![Dashboard](./screenshots/Dashboard.png)
 
-![Dashboard](screenshots/Dashboard.png)
-
----
+### Chat Interface
+![Chat](./screenshots/ChatBox.png)
 
 ### Processing Page
-
-![Processing](screenshots/processing%20pg.png)
-
----
-
-## 📌 Future Improvements
+![Processing](./screenshots/processing%20pg.png)## 📌 Future Improvements
 
 - Authentication
 - Dark/Light Theme
