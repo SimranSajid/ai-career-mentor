@@ -92,7 +92,7 @@ npm run build
 
 ### Processing Page
 
-![Processing](screenshots/processing pg.png)
+![Processing](frontend/screenshots/processingpg.png)
 
 ## 📌 Future Improvements
 
